@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-131856-3A7D-ChouikhaCyclicityIndicatorStrictlyConvexPolygons",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Pi_n$ be a strictly convex planar $n$-gon, where $n\\ge 3$. Write $a_1,\\ldots,a_n$ for its side lengths, $L_n=\\sum_{i=1}^n a_i$ for its perimeter, and $A_n$ for its area. Define the pseudo-area $P_n$, the quotient $\\phi_n$, and the regular reference $\\phi_n^0$ by\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^n\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n},\\qquad\n\\phi_n^0=\\frac{1}{n\\tan(\\pi/n)(1-2/n)^{n/2}}.\n$$\n\nDoes every such polygon whose vertices do not all lie on one circle satisfy $\\phi_n\\le\\phi_n^0$?",
+          "title": "Chouikha’s cyclicity indicator for strictly convex polygons (§5)",
+          "value": "The question asks whether comparing the area-to-pseudo-area ratio with that of the regular polygon can detect whether all vertices lie on a circle, even when attention is restricted to strictly convex polygons."
+        },
+        "zh": {
+          "statement": "设 $\\Pi_n$ 是严格凸的平面 $n$ 边形，其中 $n\\ge 3$。记其边长为 $a_1,\\ldots,a_n$，周长为 $L_n=\\sum_{i=1}^n a_i$，面积为 $A_n$。定义伪面积 $P_n$、比值 $\\phi_n$ 以及正 $n$ 边形的基准值 $\\phi_n^0$ 如下。\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^n\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n},\\qquad\n\\phi_n^0=\\frac{1}{n\\tan(\\pi/n)(1-2/n)^{n/2}}.\n$$\n\n若这些顶点不共圆，是否总有 $\\phi_n\\le\\phi_n^0$？",
+          "title": "Chouikha 的严格凸多边形圆内接判据（第 5 节）",
+          "value": "该问题考察在严格凸多边形中，将面积与伪面积的比值和正多边形的对应比值相比较，能否判别所有顶点是否共圆。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Abd Raouf Chouikha"
+        ],
+        "locator": "§5, remark 2, printed and PDF p. 16, the display after “does the converse of Theorem 2.1 hold ?”.",
+        "path": "README.md",
+        "prior_credit": "Chouikha poses the implication for planar polygons in §5. The TrureTuring formalization restricts the displayed weak inequality to strictly convex boundary order. TrureTuring contributors give a strictly convex noncyclic pentagon with quotient 371/375 strictly above the regular reference for five sides. This counterexample also answers the preceding prose question and applies to the broader class of planar polygons in the paper.",
+        "revision": "df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
+        "sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754"
+      },
+      "state": "preparing",
+      "target_digest": "e9bef24d02c1a65e476d56ea7fe036ba4f54ae4c0446a51b419c235d842f4f87"
+    }
+  }
 }
