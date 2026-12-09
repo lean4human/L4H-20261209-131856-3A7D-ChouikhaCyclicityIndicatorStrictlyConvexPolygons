@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Pi_n$ be a strictly convex planar $n$-gon, where $n\\ge 3$.",
+      "id": "polygon-domain",
+      "lean_fragment": "  ∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → ℝ × ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices are distinct and indexed in boundary order, with the last joined to the first. All nonincident vertices lie strictly on the same side of each directed edge, consistently on the left or consistently on the right.",
+      "id": "strict-convex-boundary",
+      "lean_fragment": "def ChouikhaCyclicityIndicator.next {n : ℕ} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\nnoncomputable def ChouikhaCyclicityIndicator.edgeDet (a b c : ℝ × ℝ) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef ChouikhaCyclicityIndicator.StrictlyConvexBoundary {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : Prop :=\n  Function.Injective v ∧\n    ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet (v i) (v (next i)) (v j)) ∨\n     (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet (v i) (v (next i)) (v j) < 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cyclicity means that a single Euclidean circle contains all vertices.",
+      "id": "common-circle",
+      "lean_fragment": "noncomputable def ChouikhaCyclicityIndicator.distance (a b : ℝ × ℝ) : ℝ :=\n  Real.sqrt ((a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2)\n\ndef ChouikhaCyclicityIndicator.Cyclic {n : ℕ} (v : Fin n → ℝ × ℝ) : Prop :=\n  ∃ center : ℝ × ℝ, ∃ radius : ℝ, ∀ i : Fin n, distance (v i) center = radius",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a_1,\\ldots,a_n$ for its side lengths, $L_n=\\sum_{i=1}^n a_i$ for its perimeter, and $A_n$ for its area.",
+      "id": "polygon-measurements",
+      "lean_fragment": "noncomputable def ChouikhaCyclicityIndicator.side {n : ℕ}\n    (v : Fin n → ℝ × ℝ) (i : Fin n) : ℝ :=\n  distance (v (next i)) (v i)\n\nnoncomputable def ChouikhaCyclicityIndicator.perimeter {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : ℝ :=\n  ∑ i : Fin n, side v i\n\nnoncomputable def ChouikhaCyclicityIndicator.area {n : ℕ} (v : Fin n → ℝ × ℝ) : ℝ :=\n  |∑ i : Fin n, ((v i).1 * (v (next i)).2 - (v i).2 * (v (next i)).1)| / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^n\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n},\\qquad",
+      "id": "pseudo-area-quotient",
+      "lean_fragment": "noncomputable def ChouikhaCyclicityIndicator.pseudoArea {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : ℝ :=\n  let L := perimeter v\n  (L ^ 2 / 4) * Real.sqrt (∏ i : Fin n, (1 - 2 * side v i / L))\n\nnoncomputable def ChouikhaCyclicityIndicator.ratio {n : ℕ} (v : Fin n → ℝ × ℝ) : ℝ :=\n  area v / pseudoArea v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\phi_n^0=\\frac{1}{n\\tan(\\pi/n)(1-2/n)^{n/2}}.",
+      "id": "regular-reference",
+      "lean_fragment": "noncomputable def ChouikhaCyclicityIndicator.regularReference (n : ℕ) : ℝ :=\n  1 / ((n : ℝ) * Real.tan (Real.pi / (n : ℝ)) * (1 - 2 / (n : ℝ)) ^ ((n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such polygon whose vertices do not all lie on one circle satisfy $\\phi_n\\le\\phi_n^0$?",
+      "id": "cyclicity-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → ℝ × ℝ,\n    ChouikhaCyclicityIndicator.StrictlyConvexBoundary v →\n    ¬ ChouikhaCyclicityIndicator.Cyclic v →\n    ChouikhaCyclicityIndicator.ratio v ≤ ChouikhaCyclicityIndicator.regularReference n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the displayed bound for noncyclic polygons in §5, remark 2, on strictly convex planar boundaries with arbitrary side count at least three.",
+      "credit": "Abd Raouf Chouikha poses the §5 question in arXiv:2611.36157v1 and attributes the ratio and regular reference to Paul Levy. TrureTuring contributors supply the later exact pentagon refutation.",
+      "motivation": "Chouikha asks whether the area-to-pseudo-area ratio, compared with that of a regular polygon, detects cyclicity. The pseudo-area depends only on side lengths.",
+      "statement": "Let $\\Pi_n$ be a strictly convex planar $n$-gon, where $n\\ge 3$. Write $a_1,\\ldots,a_n$ for its side lengths, $L_n=\\sum_{i=1}^n a_i$ for its perimeter, and $A_n$ for its area. Define the pseudo-area $P_n$, the quotient $\\phi_n$, and the regular reference $\\phi_n^0$ by\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^n\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n},\\qquad\n\\phi_n^0=\\frac{1}{n\\tan(\\pi/n)(1-2/n)^{n/2}}.\n$$\n\nDoes every such polygon whose vertices do not all lie on one circle satisfy $\\phi_n\\le\\phi_n^0$?",
+      "title": "Chouikha’s cyclicity indicator for strictly convex polygons (§5)"
+    },
+    "zh": {
+      "contribution": "本目标形式化论文第 5 节第 2 条的显示式，保留弱不等号，范围为边数至少为三且按边界排列的严格凸平面多边形。",
+      "credit": "第 5 节的圆内接问题由 Abd Raouf Chouikha 提出。原文将比值及其正多边形基准归于 Paul Levy。严格凸五边形的精确反例由 TrureTuring 贡献者给出。",
+      "motivation": "论文比较实际面积与仅由边长确定的伪面积，再用正多边形的对应比值作为判据，询问能否据此判别顶点共圆。",
+      "statement": "设 $\\Pi_n$ 是严格凸的平面 $n$ 边形，其中 $n\\ge 3$。记其边长为 $a_1,\\ldots,a_n$，周长为 $L_n=\\sum_{i=1}^n a_i$，面积为 $A_n$。定义伪面积 $P_n$、比值 $\\phi_n$ 以及正 $n$ 边形的基准值 $\\phi_n^0$ 如下。\n$$\nP_n=\\frac{L_n^2}{4}\\sqrt{\\prod_{i=1}^n\\left(1-\\frac{2a_i}{L_n}\\right)},\\qquad\n\\phi_n=\\frac{A_n}{P_n},\\qquad\n\\phi_n^0=\\frac{1}{n\\tan(\\pi/n)(1-2/n)^{n/2}}.\n$$\n\n若这些顶点不共圆，是否总有 $\\phi_n\\le\\phi_n^0$？",
+      "title": "Chouikha 的严格凸多边形圆内接判据（第 5 节）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-131856-3A7D-ChouikhaCyclicityIndicatorStrictlyConvexPolygons",
+  "review_scope": {
+    "boundary_cases": "The theorem includes n equal to three, where strict convexity forces a noncollinear triangle and thus cyclicity. Equality in the bound remains allowed. Collinear or repeated boundary vertices fail strict convexity.",
+    "correspondence": {
+      "conclusion": "Every polygon meeting those hypotheses is asserted to satisfy its area-to-pseudo-area ratio at most the regular n-gon reference.",
+      "correspondence": "The frozen statement and Target use the same side count, vertex sequence and formulas throughout. The displayed comparison is the weak bound on the noncyclic domain, also expressed contrapositively by the strict threshold on p. 3.",
+      "definitions": "Equations (1) and (2) on p. 2 determine the pseudo-area, quotient and regular reference. The real-coordinate distances, closed shoelace sum and common-circle predicate implement the geometric quantities.",
+      "hypotheses": "The natural side count is at least three. Injectivity and the common strict side-of-edge sign encode boundary order and strict convexity. The vertices must lack a common Euclidean circle.",
+      "reviewer": "site-review-3HUonjBo_YB-XNXuZlopYmn0TnFGPCoVBV4IqTiioWA",
+      "scope": "The strictly convex domain is an explicit restriction of the paper’s planar polygon question. The cyclic inequalities in §§2–3 and the stronger threshold reading of the prose on p. 16 have their own scopes.",
+      "source_statement": "The frozen README takes the weak bound from the display in §5, remark 2, p. 16 of arXiv:2611.36157v1 and specifies the strictly convex planar domain."
+    },
+    "dependencies": "The closed shoelace sum uses simple boundary order, and polygon inequalities make the pseudo-area positive. The regular reference has positive denominator for n at least three. The frozen target imports only Mathlib.",
+    "domains": "The side count ranges over natural numbers from three onward. Vertices and the circle center lie in the real plane. Radii, lengths, area, pseudo-area and the comparison are real-valued.",
+    "nonvacuity": "The fixed pentagon is strictly convex and noncyclic, with its ratio above the reference. Regular n-gons exist throughout the side-count domain and set the comparison value.",
+    "preparer": "site-publication-df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
+    "reviewer": "site-review-3HUonjBo_YB-XNXuZlopYmn0TnFGPCoVBV4IqTiioWA",
+    "source_sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754",
+    "target_digest": "e9bef24d02c1a65e476d56ea7fe036ba4f54ae4c0446a51b419c235d842f4f87"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Abd Raouf Chouikha"
+    ],
+    "locator": "§5, remark 2, printed and PDF p. 16, the display after “does the converse of Theorem 2.1 hold ?”.",
+    "path": "README.md",
+    "prior_credit": "Chouikha poses the implication for planar polygons in §5. The TrureTuring formalization restricts the displayed weak inequality to strictly convex boundary order. TrureTuring contributors give a strictly convex noncyclic pentagon with quotient 371/375 strictly above the regular reference for five sides. This counterexample also answers the preceding prose question and applies to the broader class of planar polygons in the paper.",
+    "revision": "df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
+    "sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754"
+  },
+  "source_digest": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754",
+  "sources": {
+    "README.md": {
+      "sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\n\nopen scoped BigOperators\n\ndef ChouikhaCyclicityIndicator.next {n : ℕ} (i : Fin n) : Fin n :=\n  ⟨(i.val + 1) % n, Nat.mod_lt _ (Nat.zero_lt_of_lt i.isLt)⟩\n\nnoncomputable def ChouikhaCyclicityIndicator.edgeDet (a b c : ℝ × ℝ) : ℝ :=\n  (b.1 - a.1) * (c.2 - a.2) - (b.2 - a.2) * (c.1 - a.1)\n\ndef ChouikhaCyclicityIndicator.StrictlyConvexBoundary {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : Prop :=\n  Function.Injective v ∧\n    ((∀ i j : Fin n, j ≠ i → j ≠ next i → 0 < edgeDet (v i) (v (next i)) (v j)) ∨\n     (∀ i j : Fin n, j ≠ i → j ≠ next i → edgeDet (v i) (v (next i)) (v j) < 0))\n\nnoncomputable def ChouikhaCyclicityIndicator.distance (a b : ℝ × ℝ) : ℝ :=\n  Real.sqrt ((a.1 - b.1) ^ 2 + (a.2 - b.2) ^ 2)\n\ndef ChouikhaCyclicityIndicator.Cyclic {n : ℕ} (v : Fin n → ℝ × ℝ) : Prop :=\n  ∃ center : ℝ × ℝ, ∃ radius : ℝ, ∀ i : Fin n, distance (v i) center = radius\n\nnoncomputable def ChouikhaCyclicityIndicator.side {n : ℕ}\n    (v : Fin n → ℝ × ℝ) (i : Fin n) : ℝ :=\n  distance (v (next i)) (v i)\n\nnoncomputable def ChouikhaCyclicityIndicator.perimeter {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : ℝ :=\n  ∑ i : Fin n, side v i\n\nnoncomputable def ChouikhaCyclicityIndicator.area {n : ℕ} (v : Fin n → ℝ × ℝ) : ℝ :=\n  |∑ i : Fin n, ((v i).1 * (v (next i)).2 - (v i).2 * (v (next i)).1)| / 2\n\nnoncomputable def ChouikhaCyclicityIndicator.pseudoArea {n : ℕ}\n    (v : Fin n → ℝ × ℝ) : ℝ :=\n  let L := perimeter v\n  (L ^ 2 / 4) * Real.sqrt (∏ i : Fin n, (1 - 2 * side v i / L))\n\nnoncomputable def ChouikhaCyclicityIndicator.ratio {n : ℕ} (v : Fin n → ℝ × ℝ) : ℝ :=\n  area v / pseudoArea v\n\nnoncomputable def ChouikhaCyclicityIndicator.regularReference (n : ℕ) : ℝ :=\n  1 / ((n : ℝ) * Real.tan (Real.pi / (n : ℝ)) * (1 - 2 / (n : ℝ)) ^ ((n : ℝ) / 2))\n\n/-- The displayed implication in Chouikha's §5 for strictly convex polygons. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ≤ n → ∀ v : Fin n → ℝ × ℝ,\n    ChouikhaCyclicityIndicator.StrictlyConvexBoundary v →\n    ¬ ChouikhaCyclicityIndicator.Cyclic v →\n    ChouikhaCyclicityIndicator.ratio v ≤ ChouikhaCyclicityIndicator.regularReference n\n",
+    "state": "preparing",
+    "target_digest": "e9bef24d02c1a65e476d56ea7fe036ba4f54ae4c0446a51b419c235d842f4f87"
+  },
+  "target_id": "proposition"
+}
