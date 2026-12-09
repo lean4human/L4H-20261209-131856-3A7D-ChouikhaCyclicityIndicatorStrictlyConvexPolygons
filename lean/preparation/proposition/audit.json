@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count three is included. Its strictly convex triangles are cyclic, so the noncyclic antecedent has no witnesses at that count.",
+      "clause": "polygon-domain",
+      "conclusion": "For every eligible sequence, the ratio is compared to the regular reference at that same side count.",
+      "definitions": "The functions from Fin n to real coordinate pairs list the vertices of a planar n-gon in boundary order.",
+      "dependencies": "Finite indexing with the modular successor gives exactly n edges when the points are distinct and in convex boundary order.",
+      "hypotheses": "The side count is at least three. Strict convexity and noncyclicity are imposed by the following antecedents on the same sequence.",
+      "nonvacuity": "The fixed TrureTuring result supplies an eligible strictly convex noncyclic pentagon, so the universal claim has a genuine test case.",
+      "quantifiers": "The implication ranges over every natural side count at least three and every real planar vertex sequence of that length.",
+      "scope_and_credit": "Chouikha asks the polygonal question in §5. The frozen manuscript and the TrureTuring claim state the strictly convex restriction explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulo n closes the last edge. Endpoints are excluded from its sign test, and a collinear nonincident vertex fails both strict sign branches.",
+      "clause": "strict-convex-boundary",
+      "conclusion": "The predicate admits strictly convex polygons traversed either clockwise or counterclockwise into the ratio implication.",
+      "definitions": "The successor adds one modulo n. The determinant of the two displacement vectors gives the signed side-of-edge test, and injectivity gives distinct vertices.",
+      "dependencies": "For distinct points the directed segment on a strict supporting line is a convex hull edge. Cycling these edges gives the simple boundary.",
+      "hypotheses": "Every vertex other than the two endpoints is strictly on the same side of each directed edge, with common orientation throughout.",
+      "nonvacuity": "The upstream counterexample lies in the positive determinant branch and has distinct vertices, as recorded by witness_convex.",
+      "quantifiers": "Within each orientation branch, every pair of edge and nonincident vertex indices is tested. The sign is chosen once for the whole polygon.",
+      "scope_and_credit": "The frozen README specifies strict boundary convexity as a restriction of Chouikha’s planar polygon question. The fixed claim uses the same two orientations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal distances force a nonnegative radius. A zero radius would put every vertex at the center and contradict injectivity for n at least three.",
+      "clause": "common-circle",
+      "conclusion": "The ratio bound is asserted for a polygon precisely when the other hypotheses hold and no common circle exists.",
+      "definitions": "The square root of the sum of squared coordinate differences is the Euclidean distance from a vertex to the center.",
+      "dependencies": "The distance definition uses the real square root of a sum of squares. The allowed domain makes the common-distance predicate equivalent to circle incidence.",
+      "hypotheses": "The noncyclic antecedent applies to the same strictly convex polygon that supplies the side lengths and area.",
+      "nonvacuity": "The fixed proof supplies witness_noncyclic for its pentagon, certifying the absence of a center and radius for all five vertices.",
+      "quantifiers": "One center and one radius must work for every vertex. The implication negates this joint existential statement.",
+      "scope_and_credit": "The use of a single circumscribing circle follows Chouikha’s §1 definition on pp. 1–2 and agrees with the fixed claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The closing side enters both sums. Taking the absolute value preserves the area when the boundary traversal is reversed.",
+      "clause": "polygon-measurements",
+      "conclusion": "The definitions use the same perimeter and area as the manuscript in the pseudo-area formula and in its quotient.",
+      "definitions": "Consecutive Euclidean distance gives side length. Its finite sum gives perimeter. Half the absolute shoelace sum gives the area.",
+      "dependencies": "The shoelace formula applies on the simple domain ensured by the determinant test. The perimeter is positive because all consecutive vertices are distinct.",
+      "hypotheses": "Distinct vertices in strict convex boundary order give a simple polygon, so its shoelace area is the enclosed area.",
+      "nonvacuity": "The fixed pentagon has positive area and perimeter, with recorded values 53/12 and 49/6, respectively.",
+      "quantifiers": "Each distance is indexed by one i in Fin n. The perimeter and shoelace sum each traverse all n successive pairs.",
+      "scope_and_credit": "The lengths, perimeter and area come from the polygon terminology in §1. The shoelace sum implements the enclosed planar area for the frozen subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each other-edge path between the endpoints of a side has a strict bend. Its length exceeds the side, so every factor is positive on the frozen domain.",
+      "clause": "pseudo-area-quotient",
+      "conclusion": "The comparison uses exactly the area-to-pseudo-area quotient of equation (1) and the paragraph following it.",
+      "definitions": "The code multiplies one minus twice each side divided by L, takes one square root, and multiplies by L squared divided by four. The quotient is area divided by this quantity.",
+      "dependencies": "Positive perimeter and positive factors give a positive pseudo-area. Real square root and division thus equal their ordinary geometric counterparts on this domain.",
+      "hypotheses": "The use of perimeter in the factors is justified by a nondegenerate closed boundary with positive total length.",
+      "nonvacuity": "The fixed pentagon has pseudo-area 125/28 and ratio 371/375, giving a defined value for the comparison.",
+      "quantifiers": "The product uses one factor per side of the same polygon, and the ratio uses the area and pseudo-area of that polygon.",
+      "scope_and_credit": "The pseudo-area is Chouikha’s equation (1) on p. 2. The quotient is attributed there to Paul Levy and is used unchanged in the strict convex restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is real even for odd n, so a pentagon uses the power five halves without integer rounding.",
+      "clause": "regular-reference",
+      "conclusion": "The reciprocal matches equation (2) and appears as the upper bound on the right of the frozen comparison.",
+      "definitions": "The denominator equals n times the tangent of pi divided by n times the real power of one minus two divided by n, with exponent n divided by two.",
+      "dependencies": "Mathlib provides real tangent, pi and real powers. The positivity conditions ensure a nonzero denominator over the entire side-count domain.",
+      "hypotheses": "With n at least three, n is positive, the tangent argument lies strictly between zero and pi divided by two, and the power base is positive.",
+      "nonvacuity": "The fixed proof evaluates the reference at n equal to five and compares its positive value with the pentagon quotient.",
+      "quantifiers": "The reference is computed for each side count n in the outer universal quantifier and is independent of the vertex coordinates.",
+      "scope_and_credit": "Chouikha credits Levy for the regular reference in equation (2). The frozen target reproduces it with real arithmetic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality remains permitted by the §5 display. The preceding prose threshold with equality would require a strict bound for noncyclic polygons.",
+      "clause": "cyclicity-implication",
+      "conclusion": "The conclusion is ratio at most the regular reference, as in the §5 display. The verified declaration sought in a disproof PR has its negation as type.",
+      "definitions": "The conclusion uses the pseudo-area ratio of the input vertices and the regular reference specialized to their side count.",
+      "dependencies": "The proof obligation uses the frozen predicates and formulas directly. The fixed TrureTuring result has the negative direction for the same claim after unfolding.",
+      "hypotheses": "The source display assumes noncyclicity. The frozen formulation adds the explicitly stated strictly convex boundary restriction and allows either orientation.",
+      "nonvacuity": "The recorded strictly convex noncyclic pentagon has ratio strictly above the reference and therefore refutes the frozen weak bound.",
+      "quantifiers": "For every n at least three and every vertex sequence, the bound follows if both convex boundary order and noncyclicity hold.",
+      "scope_and_credit": "The displayed question is Chouikha’s in §5, remark 2. The TrureTuring contributors supply the later pentagon refutation, which also defeats the stronger prose reading.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ea99f44afd6a7244e7f7e11f00ef55a4a3fbb65502268e8b041130afa0ed5df",
+  "repository": "lean4human/L4H-20261209-131856-3A7D-ChouikhaCyclicityIndicatorStrictlyConvexPolygons",
+  "reviewer_operation": "site-review-3HUonjBo_YB-XNXuZlopYmn0TnFGPCoVBV4IqTiioWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven anchors cover arbitrary side count and vertices, boundary convexity with both orientations, common-circle incidence, side lengths, perimeter, area, both pseudo-area formulas and the consequent weak inequality. They match the frozen README and Target byte for byte. The formulas are those of §1, equations (1) and (2), and the claimed direction is the display in §5, remark 2. The strict convex restriction is explicit in the manuscript and applies to the entire statement.",
+  "source_digest": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754",
+  "target_id": "proposition"
+}

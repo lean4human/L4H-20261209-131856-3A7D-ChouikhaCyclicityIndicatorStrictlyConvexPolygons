@@ -24,6 +24,30 @@
           "value": "该问题考察在严格凸多边形中，将面积与伪面积的比值和正多边形的对应比值相比较，能否判别所有顶点是否共圆。"
         }
       },
+      "review": {
+        "boundary_cases": "The theorem includes n equal to three, where strict convexity forces a noncollinear triangle and thus cyclicity. Equality in the bound remains allowed. Collinear or repeated boundary vertices fail strict convexity.",
+        "correspondence": {
+          "conclusion": "Every polygon meeting those hypotheses is asserted to satisfy its area-to-pseudo-area ratio at most the regular n-gon reference.",
+          "correspondence": "The frozen statement and Target use the same side count, vertex sequence and formulas throughout. The displayed comparison is the weak bound on the noncyclic domain, also expressed contrapositively by the strict threshold on p. 3.",
+          "definitions": "Equations (1) and (2) on p. 2 determine the pseudo-area, quotient and regular reference. The real-coordinate distances, closed shoelace sum and common-circle predicate implement the geometric quantities.",
+          "hypotheses": "The natural side count is at least three. Injectivity and the common strict side-of-edge sign encode boundary order and strict convexity. The vertices must lack a common Euclidean circle.",
+          "reviewer": "site-review-3HUonjBo_YB-XNXuZlopYmn0TnFGPCoVBV4IqTiioWA",
+          "scope": "The strictly convex domain is an explicit restriction of the paper’s planar polygon question. The cyclic inequalities in §§2–3 and the stronger threshold reading of the prose on p. 16 have their own scopes.",
+          "source_statement": "The frozen README takes the weak bound from the display in §5, remark 2, p. 16 of arXiv:2611.36157v1 and specifies the strictly convex planar domain."
+        },
+        "dependencies": "The closed shoelace sum uses simple boundary order, and polygon inequalities make the pseudo-area positive. The regular reference has positive denominator for n at least three. The frozen target imports only Mathlib.",
+        "domains": "The side count ranges over natural numbers from three onward. Vertices and the circle center lie in the real plane. Radii, lengths, area, pseudo-area and the comparison are real-valued.",
+        "evidence": {
+          "audit_sha256": "8e32f04cc0fa19203429ad73bdd4c3d52cf1044dc81368c354a388ec81b17a75",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ea99f44afd6a7244e7f7e11f00ef55a4a3fbb65502268e8b041130afa0ed5df"
+        },
+        "nonvacuity": "The fixed pentagon is strictly convex and noncyclic, with its ratio above the reference. Regular n-gons exist throughout the side-count domain and set the comparison value.",
+        "preparer": "site-publication-df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
+        "reviewer": "site-review-3HUonjBo_YB-XNXuZlopYmn0TnFGPCoVBV4IqTiioWA",
+        "source_sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754",
+        "target_digest": "e9bef24d02c1a65e476d56ea7fe036ba4f54ae4c0446a51b419c235d842f4f87"
+      },
       "source": {
         "authors": [
           "Abd Raouf Chouikha"
@@ -34,7 +58,7 @@
         "revision": "df06f9cf06e536eedaaa68b8fb896e4e26a1329f",
         "sha256": "d7ed9167dbe9f68c7f129d72e00a809a887d55ed5e653888f7b144fdebe5b754"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e9bef24d02c1a65e476d56ea7fe036ba4f54ae4c0446a51b419c235d842f4f87"
     }
   }
